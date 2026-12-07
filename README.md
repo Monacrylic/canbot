@@ -17,11 +17,13 @@ Nine bus servos · ESP32-S3 · Xbox controller · no accelerometer · fully 3D p
 
 ---
 
-Folded, CanBot is a Ø84 × 187 mm cylinder. The legs' curved outer skins *are* the can wall, the hub is the top and the lid snaps on. Unfolded, it stands on three legs, walks, tips itself over and sits back down into its can, all from an Xbox controller paired straight to an ESP32-S3.
+CanBot started with a simple idea: a robot that hides in plain sight as an everyday object. Closed, it's just a can sitting on your desk. Open it up and it stands on three legs and walks away.
+
+Folded, CanBot is a Ø84 × 187 mm cylinder. The legs' curved outer skins *are* the can wall, the hub is the top and the lid snaps on. Unfolded, it stands on three legs, walks, tips itself over, gets back up and sits back down into its can, all from an Xbox controller paired straight to an ESP32-S3.
 
 This repository has everything needed to build one: print files, a step-by-step assembly guide, the bill of materials, the servo setup script, firmware, the parametric CAD source with its fit checks, and the MuJoCo simulation used to design it.
 
-> **CanBot is a base to build on.** The mechanics, power, servo bus and walking are done. The hub has room for whatever you want to add: more compute, a camera, eyes, a speaker, sensors, interactivity.
+> **CanBot is a starter platform.** The goal of this project was simply to have fun with the form factor. The mechanics, power, servo bus and walking are done. The next steps are a camera and a microphone, a more powerful board, and training it with reinforcement learning. The hub has room for whatever you want to add.
 
 <table>
   <tr>
@@ -158,13 +160,19 @@ viewer/      browser 3D viewer
 media/       photos, renders, GIFs, sim videos
 ```
 
-## Ideas for extending it
+## Next steps and ideas
 
-- Eyes: a pair of round displays or a camera in the lid
-- A small Linux board in the hub for vision, voice or ROS
+What's next for CanBot:
+
+- A camera and a microphone
+- A more powerful board in the hub for vision and voice
+- Training it with reinforcement learning, starting from the MuJoCo model in this repo
+
+Other ideas if you build one:
+
+- Eyes: a pair of round displays in the lid
 - An IMU for closed-loop balance
 - A bigger battery, or a power switch and charging port
-- Reinforcement-learning gaits from the MuJoCo model
 
 If you build one or remix it, I'd love to see it.
 
