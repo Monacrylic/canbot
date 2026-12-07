@@ -26,7 +26,7 @@ This repository has everything needed to build one: print files, a step-by-step 
 <table>
   <tr>
     <td align="center"><img src="media/canbot_xbox_walk.gif" height="360" alt="Walking with an Xbox controller"><br><sub><b>Walking from an Xbox controller</b></sub></td>
-    <td align="center"><img src="media/canbot_tip_and_getup.gif" height="360" alt="Tipping over and getting back up"><br><sub><b>Tipping over and getting back up</b> (early, being tuned)</sub></td>
+    <td align="center"><img src="media/canbot_tip_and_getup.gif" height="360" alt="Tipping over and getting back up"><br><sub><b>Tipping over and getting back up</b></sub></td>
   </tr>
 </table>
 
@@ -101,7 +101,7 @@ The servos already carry the sensors, so the electronics come down to three smal
   Render it yourself with <code>firmware/canbot_s3_pad/tools/getup/render_blind.py</code> (<a href="media/sim_blind_getup.mp4">MP4</a>).</sub>
 </p>
 
-**Status:** sitting, standing, walking and the controller are solid on the robot. The tip-over and the blind get-up work (see the GIF above) but are still being tuned. Their search and validation scripts are in [`firmware/canbot_s3_pad/tools/`](firmware/canbot_s3_pad/tools) and run against the sim in this repo.
+**Status:** sitting, standing, walking, the controller, the tip-over and the blind get-up all work on the robot (see the GIFs above). The get-up search and validation scripts are in [`firmware/canbot_s3_pad/tools/`](firmware/canbot_s3_pad/tools) and run against the sim in this repo.
 
 ## Simulation
 

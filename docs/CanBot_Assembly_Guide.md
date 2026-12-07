@@ -1,6 +1,6 @@
 # CanBot rev 5.0: assembly guide
 
-CanBot is a 3-legged, 9-servo walking robot that folds into a can (Ø84 × 187 mm). This guide takes you from printed parts to a robot that stands, sits and walks from an Xbox controller.
+CanBot is a 3-legged, 9-servo walking robot that folds into a can (Ø84 × 187 mm). This guide takes you from printed parts to a robot that stands, sits, walks and gets back up after a fall, all from an Xbox controller.
 
 Allow an evening for printing the fit tests and setting up the servos, and an evening for the build.
 
@@ -202,7 +202,7 @@ Redo `zero` whenever you refit a horn. The zeros are stored in the ESP32's flash
 
 | Controller | Action |
 |---|---|
-| A | stand. After a fall: try to get up (work in progress, see below) |
+| A | stand. After a fall: get up (see below) |
 | B | sit (fold into the can) |
 | Left stick / D-pad up-down | walk forward / back (push further = faster) |
 | View | gait: ripple ↔ level-lid (standing still only) |
@@ -211,7 +211,7 @@ Redo `zero` whenever you refit a horn. The zeros are stored in the ESP32's flash
 | Menu | servos hold / go limp after sit and stand |
 | **LB + RB** | **emergency stop: all servos limp** |
 
-**Getting up** is still being tuned. CanBot has no accelerometer: after a fall it spreads its legs and reads the servo loads to tell which leg is on top, then plays a get-up move. If it doesn't make it, press A again or stand it up by hand.
+**Getting up:** CanBot has no accelerometer. After a fall it spreads its legs and reads the servo loads to tell which leg is on top, then plays the matching get-up move and stands.
 
 ## 20. Lid
 

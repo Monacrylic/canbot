@@ -4,9 +4,8 @@ The ESP32-S3 Super Mini replaces the laptop. It talks to the Waveshare bus servo
 controller pairs straight to the S3 over Bluetooth LE. Sit, stand, walk (ripple and level-lid gaits) and the
 controller buttons are the same as `canbot_bus.py` + `canbot_pad.py`.
 
-**Status (7 Dec 2026):** runs on the robot: sit, stand, both gaits, the controller, emergency stop and wireless
-updates. The deliberate tip-over (X) is tuned in the sim, and the get-up after a fall (A after a tip) is work in
-progress. PC tests: `test/` checks the
+**Status (7 Dec 2026):** runs on the robot: sit, stand, both gaits, the controller, emergency stop, wireless
+updates, the deliberate tip-over (X) and the get-up after a fall (A after a tip). PC tests: `test/` checks the
 gait maths against the laptop's `canbot_bus.py` and the console against 9 simulated servos.
 
 ## 1. Wiring
@@ -92,11 +91,11 @@ Wireless Adapter on the PC still works). To pair a different controller, type `p
 
 | Controller | Action |
 |---|---|
-| A | stand. After a tip (X or Y): get up from lying on its side without an accelerometer (spreads its legs, reads the servo loads to tell which leg is on top, plays the get-up, no upright check yet: press A again if needed) |
+| A | stand. After a tip (X or Y): get up from lying on its side without an accelerometer (spreads its legs, reads the servo loads to tell which leg is on top, plays the get-up) |
 | B | sit (fold into the can) |
 | Left stick or D-pad up / down | walk forward / backward while held (push further = faster) |
 | Release | eases out of the step and settles in stand |
-| X | full tip-over onto its side (sim-tuned: B and C swing and drop while A pushes up, it falls towards A, then folds into the can). From stand. Set it upright by hand, then A |
+| X | full tip-over onto its side (sim-tuned: B and C swing and drop while A pushes up, it falls towards A, then folds into the can). From stand. Press A to get back up |
 | D-pad right | sit/stand speed 90 -> 30 -> 60 -> 90 deg/s |
 | Y | the first tip-over move (A tucks, B and C fold). Rocks back upright on rev 5.0; kept for comparison |
 | Menu (small right button) | servos hold / go limp after sit and stand |
