@@ -95,6 +95,12 @@ Each SCS0009 on the bus reports its **position, speed, load, voltage and tempera
 
 The servos already carry the sensors, so the electronics come down to three small boards and some wire. Adding an IMU later is easy (the S3 has free pins), but the base design shows how far servo feedback alone goes.
 
+<p align="center">
+  <img src="media/sim_blind_getup.gif" width="640" alt="MuJoCo sim: the blind get-up reads servo loads to find the top leg, then stands"><br>
+  <sub><b>The blind get-up in the MuJoCo sim:</b> spread into a star, read the hip loads, pick the move for the leg on top, stand.<br>
+  Render it yourself with <code>firmware/canbot_s3_pad/tools/getup/render_blind.py</code> (<a href="media/sim_blind_getup.mp4">MP4</a>).</sub>
+</p>
+
 **Status:** sitting, standing, walking and the controller are solid on the robot. The tip-over and the blind get-up work (see the GIF above) but are still being tuned. Their search and validation scripts are in [`firmware/canbot_s3_pad/tools/`](firmware/canbot_s3_pad/tools) and run against the sim in this repo.
 
 ## Simulation
