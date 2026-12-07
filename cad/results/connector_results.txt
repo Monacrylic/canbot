@@ -1,0 +1,25 @@
+pieces thigh: 1  smallest dropped [] mm3
+pieces coxa: 1  smallest dropped [] mm3
+pieces shin: 1  smallest dropped [] mm3
+pieces hub: 1  smallest dropped [] mm3
+pieces lid: 1  smallest dropped [] mm3
+coxa      vol    6.22 cm3  genus 3  tris 5788
+thigh     vol   22.17 cm3  genus 4  tris 2468
+shin      vol   43.63 cm3  genus 2  tris 7452
+pivot_pin vol    0.05 cm3  genus 0  tris 614
+foot_pad  vol    0.53 cm3  genus 0  tris 412
+hub       vol   38.68 cm3  genus 6  tris 6102
+lid       vol   16.76 cm3  genus 0  tris 5828
+A. thigh bus joint (block on the thigh inner face, 10 mm wide, length along the thigh):
+  solder splice in heat-shrink   4 x 18    FITS  (worst overlap 0.0 mm3 )
+  2 inline plug pairs (5264)    5 x 14     FITS  (worst overlap 0.0 mm3 )
+  Y board + 2 R/A headers       7 x 16     FITS  (worst overlap 0.0 mm3 )
+  Y board + 2 vertical headers 11 x 14     FITS  (worst overlap 0.0 mm3 )
+B. ring-board bus headers (8 x 5 footprint, 18 mm tall keep-out incl. plug and wire bend):
+  header at ( 24.0, -2.0)  overlap  0.00 mm3  outer corner r 27.2 (board r 36.8)  OK
+  header at ( 24.0,  8.0)  overlap  0.00 mm3  outer corner r 29.1 (board r 36.8)  OK
+  header at ( 24.0, 18.0)  overlap  0.00 mm3  outer corner r 34.4 (board r 36.8)  OK
+  header at (-26.0,-10.0)  overlap  0.00 mm3  outer corner r 31.8 (board r 36.8)  OK
+  header at (-26.0,  0.0)  overlap  0.00 mm3  outer corner r 28.8 (board r 36.8)  OK
+  header at (-26.0, 10.0)  overlap  0.00 mm3  outer corner r 31.8 (board r 36.8)  OK
+  ring-board headers: all 6 fit

@@ -1,0 +1,225 @@
+{
+ "1_fit_tests": [
+  {
+   "file": "CanBot_FIT_TEST_knee_pocket.stl",
+   "qty": 1,
+   "material": "PLA",
+   "size": [
+    39.4,
+    39.3,
+    21.7
+   ],
+   "cm3": 11.53
+  },
+  {
+   "file": "CanBot_FIT_TEST_yaw_cradle.stl",
+   "qty": 1,
+   "material": "PLA",
+   "size": [
+    36.1,
+    45.3,
+    25.2
+   ],
+   "cm3": 8.83
+  },
+  {
+   "file": "CanBot_FIT_TEST_lid_snap_hub.stl",
+   "qty": 1,
+   "material": "PLA",
+   "size": [
+    84.1,
+    84.1,
+    17.0
+   ],
+   "cm3": 6.52
+  },
+  {
+   "file": "CanBot_FIT_TEST_lid_snap_lid.stl",
+   "qty": 1,
+   "material": "PLA",
+   "size": [
+    84.1,
+    84.1,
+    18.0
+   ],
+   "cm3": 3.85
+  },
+  {
+   "file": "CanBot_FIT_TEST_partition_rim.stl",
+   "qty": 1,
+   "material": "PLA",
+   "size": [
+    80.3,
+    79.8,
+    1.6
+   ],
+   "cm3": 1.7
+  },
+  {
+   "file": "CanBot_FIT_TEST_hip_pocket.stl",
+   "qty": 1,
+   "material": "PLA",
+   "size": [
+    21.7,
+    38.6,
+    36.4
+   ],
+   "cm3": 10.37
+  },
+  {
+   "file": "CanBot_PIN_SWEEP_ear_2.85_2.95_3.05.stl",
+   "qty": 1,
+   "material": "PLA",
+   "size": [
+    5.8,
+    50.5,
+    2.9
+   ],
+   "cm3": 0.27
+  }
+ ],
+ "1_fit_tests_footprint": [
+  207.4,
+  169.9
+ ],
+ "2_body": [
+  {
+   "file": "CanBot_hub_body.stl",
+   "qty": 1,
+   "material": "PLA/PETG",
+   "size": [
+    84.1,
+    84.1,
+    52.3
+   ],
+   "cm3": 46.05
+  },
+  {
+   "file": "CanBot_lid.stl",
+   "qty": 1,
+   "material": "PLA/PETG",
+   "size": [
+    84.1,
+    84.1,
+    38.3
+   ],
+   "cm3": 17.0
+  },
+  {
+   "file": "CanBot_partition.stl",
+   "qty": 1,
+   "material": "PLA",
+   "size": [
+    80.3,
+    79.8,
+    4.0
+   ],
+   "cm3": 6.49
+  }
+ ],
+ "2_body_footprint": [
+  174.2,
+  169.9
+ ],
+ "3_leg_joints": [
+  {
+   "file": "CanBot_coxa_qty3.stl",
+   "qty": 3,
+   "material": "PLA",
+   "size": [
+    19.2,
+    38.6,
+    32.8
+   ],
+   "cm3": 6.16
+  },
+  {
+   "file": "CanBot_thigh_qty3.stl",
+   "qty": 3,
+   "material": "PLA",
+   "size": [
+    21.7,
+    38.6,
+    76.2
+   ],
+   "cm3": 22.12
+  },
+  {
+   "file": "CanBot_knee_post_qty3.stl",
+   "qty": 3,
+   "material": "PLA",
+   "size": [
+    12.3,
+    18.2,
+    5.2
+   ],
+   "cm3": 0.98
+  },
+  {
+   "file": "CanBot_pivot_pin_qty6.stl",
+   "qty": 6,
+   "material": "PLA",
+   "size": [
+    5.8,
+    5.5,
+    2.9
+   ],
+   "cm3": 0.05
+  }
+ ],
+ "3_leg_joints_footprint": [
+  243.1,
+  50.1
+ ],
+ "4_shins": [
+  {
+   "file": "CanBot_shin_qty3.stl",
+   "qty": 3,
+   "material": "PLA",
+   "size": [
+    109.7,
+    71.3,
+    21.7
+   ],
+   "cm3": 43.58
+  }
+ ],
+ "4_shins_footprint": [
+  225.4,
+  148.6
+ ],
+ "5_foot_pads_TPU": [
+  {
+   "file": "CanBot_foot_pad_qty3.stl",
+   "qty": 3,
+   "material": "TPU",
+   "size": [
+    15.8,
+    30.1,
+    1.5
+   ],
+   "cm3": 0.53
+  }
+ ],
+ "5_foot_pads_TPU_footprint": [
+  59.4,
+  30.1
+ ],
+ "6_tool_CAL_rings": [
+  {
+   "file": "CanBot_CAL_ring_qty2.stl",
+   "qty": 2,
+   "material": "PLA",
+   "size": [
+    93.1,
+    89.9,
+    10.0
+   ],
+   "cm3": 6.57
+  }
+ ],
+ "6_tool_CAL_rings_footprint": [
+  192.2,
+  89.9
+ ]
+}

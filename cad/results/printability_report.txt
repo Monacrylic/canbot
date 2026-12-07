@@ -1,0 +1,224 @@
+
+=== hub_body: floor on the bed  (vol 46.05 cm3, watertight True, [84.1 84.1 52.3] mm)
+  walls < 1.2: 1.05% of surface | 1.2-1.6: 0.26% | skins < 0.8: 0.00%
+   THIN WALL  1.08 mm at print (16.7,-37.8,39.1)  [11 samples]
+   THIN WALL  1.08 mm at print (-32.3,25.5,38.8)  [11 samples]
+   THIN WALL  1.08 mm at print (33.4,-24.2,38.9)  [8 samples]
+   THIN WALL  1.08 mm at print (-27.1,-31.4,38.9)  [9 samples]
+   THIN WALL  1.08 mm at print (-40.3,10.6,39.3)  [3 samples]
+   THIN WALL  1.08 mm at print (41.3,2.8,38.9)  [7 samples]
+  bed contact 3558 mm2 | steep overhang 0 mm2 | flat bridges 374 mm2
+   BRIDGE    329.0 mm2 at z=1.7 (x -0.0, y 0.0), span ~84 x 84 mm
+   BRIDGE     21.2 mm2 at z=45.8 (x 0.0, y -41.1), span ~16 x 2 mm
+   BRIDGE     15.4 mm2 at z=43.2 (x -35.6, y -20.6), span ~6 x 10 mm
+   BRIDGE      2.5 mm2 at z=30.8 (x -0.0, y 0.0), span ~84 x 84 mm
+  alternatives -> as exported: ovh 0/bridge 374/bed 3558 | flipped: ovh 26/bridge 3699/bed 262 | on +X: ovh 6505/bridge 1133/bed 396 | on -X: ovh 6494/bridge 1149/bed 396 | on +Y: ovh 6503/bridge 1103/bed 336 | on -Y: ovh 6569/bridge 1034/bed 395
+
+=== lid: top face on the bed (upside down)  (vol 17.00 cm3, watertight True, [84.1 84.1 38.3] mm)
+  walls < 1.2: 0.35% of surface | 1.2-1.6: 28.43% | skins < 0.8: 0.00%
+   THIN WALL  1.03 mm at print (19.1,34.6,35.8)  [10 samples]
+   THIN WALL  1.09 mm at print (-39.8,-0.4,35.2)  [9 samples]
+   THIN WALL  1.11 mm at print (19.8,-34.4,35.0)  [9 samples]
+  knife edges (<60 deg, convex): 5.6 mm total
+   KNIFE EDGE ~1.0 mm near print (23.5,31.9,23.4)
+   KNIFE EDGE ~1.0 mm near print (23.5,-31.9,23.4)
+   KNIFE EDGE ~1.0 mm near print (15.9,36.3,23.4)
+   KNIFE EDGE ~1.0 mm near print (15.9,-36.3,23.4)
+   KNIFE EDGE ~0.9 mm near print (-39.4,4.5,23.4)
+  bed contact 3635 mm2 | steep overhang 0 mm2 | flat bridges 177 mm2
+   BRIDGE    123.3 mm2 at z=0.4 (x 0.0, y 0.0), span ~68 x 68 mm
+   BRIDGE     39.6 mm2 at z=0.4 (x 0.0, y -6.5), span ~12 x 10 mm
+   BRIDGE      7.7 mm2 at z=23.8 (x -0.0, y 0.0), span ~84 x 84 mm
+   BRIDGE      6.7 mm2 at z=0.4 (x -0.0, y 3.1), span ~8 x 6 mm
+  alternatives -> as exported: ovh 0/bridge 177/bed 3635 | flipped: ovh 20/bridge 4243/bed 23 | on +X: ovh 2613/bridge 488/bed 73 | on -X: ovh 2606/bridge 501/bed 73 | on +Y: ovh 2685/bridge 451/bed 72 | on -Y: ovh 2686/bridge 458/bed 66
+
+=== coxa_x3: top (hub) face on the bed (upside down)  (vol 6.16 cm3, watertight True, [19.2 38.6 32.8] mm)
+  walls < 1.2: 0.01% of surface | 1.2-1.6: 0.88% | skins < 0.8: 0.00%
+  knife edges (<60 deg, convex): 0.3 mm total
+  bed contact 583 mm2 | steep overhang 9 mm2 | flat bridges 4 mm2
+   OVERHANG    8.3 mm2 at z=19.2 (x 31.1, y 17.9), span ~6 x 4 mm
+   BRIDGE      3.5 mm2 at z=19.4 (x 31.1, y 17.8), span ~2 x 4 mm
+  alternatives -> as exported: ovh 9/bridge 4/bed 583 | flipped: ovh 324/bridge 341/bed 24 | on +X: ovh 162/bridge 50/bed 430 | on -X: ovh 568/bridge 53/bed 1 | on +Y: ovh 95/bridge 495/bed 421 | on -Y: ovh 18/bridge 508/bed 510
+
+=== thigh_x3: upright, knee ears on the bed, hip knuckle up  (vol 22.12 cm3, watertight True, [21.7 38.6 76.2] mm)
+  walls < 1.2: 0.03% of surface | 1.2-1.6: 0.45% | skins < 0.8: 0.07%
+   THIN SKIN  0.21 mm at print (31.0,1.1,45.7)  [3 samples]
+   THIN SKIN  0.72 mm at print (31.0,1.0,74.4)  [3 samples]
+  knife edges (<60 deg, convex): 0.4 mm total
+  bed contact 137 mm2 | steep overhang 35 mm2 | flat bridges 426 mm2
+   OVERHANG    9.5 mm2 at z=13.4 (x 31.1, y -17.8), span ~6 x 4 mm
+   OVERHANG    7.9 mm2 at z=28.4 (x 32.2, y 17.6), span ~4 x 4 mm
+   OVERHANG    5.0 mm2 at z=45.5 (x 31.1, y 1.9), span ~2 x 4 mm
+   OVERHANG    5.0 mm2 at z=74.0 (x 31.1, y 1.9), span ~2 x 4 mm
+   OVERHANG    4.1 mm2 at z=66.2 (x 31.1, y -14.5), span ~4 x 2 mm
+   OVERHANG    3.0 mm2 at z=22.5 (x 37.1, y 6.0), span ~2 x 4 mm
+   BRIDGE    116.2 mm2 at z=71.0 (x 29.0, y -7.4), span ~2 x 2 mm
+   BRIDGE    116.2 mm2 at z=71.0 (x 33.2, y -1.2), span ~2 x 2 mm
+   BRIDGE     95.9 mm2 at z=22.2 (x 39.3, y -3.7), span ~6 x 16 mm
+   BRIDGE     28.5 mm2 at z=22.2 (x 38.7, y 10.1), span ~4 x 10 mm
+   BRIDGE     23.5 mm2 at z=47.2 (x 23.3, y -10.0), span ~2 x 2 mm
+   BRIDGE     23.5 mm2 at z=47.2 (x 21.8, y -6.5), span ~2 x 2 mm
+  alternatives -> as exported: ovh 35/bridge 426/bed 137 | flipped: ovh 382/bridge 638/bed 75 | on +X: ovh 1135/bridge 930/bed 908 | on -X: ovh 1501/bridge 1128/bed 268 | on +Y: ovh 0/bridge 1184/bed 607 | on -Y: ovh 0/bridge 1271/bed 526
+
+=== shin_x3: on its flat inner face, foot towards -X (rev 4.4: layers run along the leg; support the knee pocket's ceiling and the wing skins)  (vol 43.58 cm3, watertight False, [109.7  71.3  21.7] mm)
+  walls < 1.2: 0.09% of surface | 1.2-1.6: 0.05% | skins < 0.8: 0.03%
+   THIN WALL  0.22 mm at print (-46.3,2.7,10.9)  [5 samples]
+  bed contact 3266 mm2 | steep overhang 2591 mm2 | flat bridges 1031 mm2
+   OVERHANG  212.2 mm2 at z=11.4 (x -102.5, y 23.6), span ~4 x 10 mm
+   OVERHANG  211.5 mm2 at z=11.3 (x -116.6, y 23.8), span ~4 x 8 mm
+   OVERHANG  202.6 mm2 at z=1.3 (x -62.2, y -34.6), span ~2 x 2 mm
+   OVERHANG  202.6 mm2 at z=1.3 (x -98.8, y 34.6), span ~2 x 2 mm
+   OVERHANG  198.9 mm2 at z=0.7 (x -62.9, y 33.6), span ~2 x 4 mm
+   OVERHANG  178.0 mm2 at z=10.9 (x -116.3, y -24.3), span ~4 x 8 mm
+   BRIDGE    337.6 mm2 at z=17.3 (x -64.5, y -4.4), span ~2 x 2 mm
+   BRIDGE    337.6 mm2 at z=17.3 (x -56.3, y 4.8), span ~2 x 2 mm
+   BRIDGE     45.5 mm2 at z=3.8 (x -31.0, y -27.3), span ~2 x 2 mm
+   BRIDGE     45.5 mm2 at z=3.8 (x -28.3, y -23.5), span ~2 x 2 mm
+   BRIDGE     41.8 mm2 at z=13.3 (x -42.7, y -10.0), span ~2 x 2 mm
+   BRIDGE     41.8 mm2 at z=13.3 (x -45.4, y -6.5), span ~2 x 2 mm
+  alternatives -> as exported: ovh 2591/bridge 1031/bed 3266 | flipped: ovh 3278/bridge 2259/bed 316 | on +X: ovh 68/bridge 904/bed 186 | on -X: ovh 9/bridge 582/bed 667 | on +Y: ovh 1250/bridge 1337/bed 2 | on -Y: ovh 1372/bridge 1255/bed 2
+
+=== knee_post_x3: standing on its bottom (case-side) face, dovetail vertical (rev 4.4)  (vol 0.98 cm3, watertight True, [12.3 18.2  5.2] mm)
+  walls < 1.2: 0.26% of surface | 1.2-1.6: 0.35% | skins < 0.8: 0.00%
+   THIN WALL  0.95 mm at print (29.4,-13.1,2.4)  [11 samples]
+   THIN WALL  0.95 mm at print (32.8,-13.1,2.5)  [10 samples]
+  bed contact 213 mm2 | steep overhang 5 mm2 | flat bridges 3 mm2
+   OVERHANG    5.0 mm2 at z=3.0 (x 31.1, y 1.9), span ~2 x 4 mm
+   BRIDGE      2.5 mm2 at z=3.1 (x 31.1, y 1.9), span ~2 x 4 mm
+  alternatives -> as exported: ovh 5/bridge 3/bed 213 | flipped: ovh 149/bridge 3/bed 81 | on +X: ovh 13/bridge 3/bed 58 | on -X: ovh 13/bridge 3/bed 58 | on +Y: ovh 0/bridge 42/bed 23 | on -Y: ovh 0/bridge 2/bed 55
+
+=== pivot_pin_x6: lying on its flat (rev 4.7: head cut flat too)  (vol 0.05 cm3, watertight True, [5.8 5.5 2.9] mm)
+  walls < 1.2: 0.00% of surface | 1.2-1.6: 5.33% | skins < 0.8: 0.00%
+  bed contact 15 mm2 | steep overhang 1 mm2 | flat bridges 0 mm2
+  alternatives -> as exported: ovh 1/bridge 0/bed 15 | flipped: ovh 6/bridge 1/bed 9 | on +X: ovh 8/bridge 1/bed 3 | on -X: ovh 8/bridge 1/bed 3 | on +Y: ovh 0/bridge 0/bed 16 | on -Y: ovh 0/bridge 8/bed 3
+
+=== foot_pad_TPU_x3: flat  (vol 0.53 cm3, watertight True, [15.8 30.1  1.5] mm)
+  walls < 1.2: 0.03% of surface | 1.2-1.6: 0.07% | skins < 0.8: 0.00%
+  knife edges (<60 deg, convex): 3.0 mm total
+   KNIFE EDGE ~1.5 mm near print (23.0,-15.0,0.8)
+   KNIFE EDGE ~1.5 mm near print (23.0,15.0,0.8)
+  bed contact 355 mm2 | steep overhang 0 mm2 | flat bridges 0 mm2
+  alternatives -> as exported: ovh 0/bridge 0/bed 355 | flipped: ovh 0/bridge 0/bed 355 | on +X: ovh 33/bridge 14/bed 0 | on -X: ovh 26/bridge 9/bed 11 | on +Y: ovh 0/bridge 0/bed 19 | on -Y: ovh 0/bridge 0/bed 19
+
+=== partition: flat side down, posts up (rev 5.0)  (vol 6.49 cm3, watertight True, [80.3 79.8  4. ] mm)
+  walls < 1.2: 0.00% of surface | 1.2-1.6: 0.00% | skins < 0.8: 0.00%
+  bed contact 3887 mm2 | steep overhang 0 mm2 | flat bridges 0 mm2
+  alternatives -> as exported: ovh 0/bridge 0/bed 3887 | flipped: ovh 0/bridge 3942/bed 53 | on +X: ovh 288/bridge 118/bed 10 | on -X: ovh 288/bridge 118/bed 10 | on +Y: ovh 304/bridge 95/bed 1 | on -Y: ovh 290/bridge 111/bed 1
+
+=== FIT_SWEEP_servo_pocket: upright, channels open at the top  (vol 3.20 cm3, watertight True, [60.4 16.  10. ] mm)
+  walls < 1.2: 0.03% of surface | 1.2-1.6: 0.03% | skins < 0.8: 0.00%
+  bed contact 311 mm2 | steep overhang 0 mm2 | flat bridges 0 mm2
+  alternatives -> as exported: ovh 0/bridge 0/bed 311 | flipped: ovh 0/bridge 6/bed 305 | on +X: ovh 155/bridge 401/bed 160 | on -X: ovh 155/bridge 401/bed 160 | on +Y: ovh 4/bridge 0/bed 604 | on -Y: ovh 4/bridge 504/bed 101
+
+=== FIT_SWEEP_horn_arm: upright, arm slots pointing up (like the thigh's knee ear)  (vol 3.77 cm3, watertight True, [36.   5.3 24.8] mm)
+  walls < 1.2: 0.00% of surface | 1.2-1.6: 8.22% | skins < 0.8: 0.00%
+  bed contact 191 mm2 | steep overhang 20 mm2 | flat bridges 4 mm2
+   OVERHANG    5.2 mm2 at z=22.1 (x 27.0, y 7.0), span ~6 x 2 mm
+   OVERHANG    5.1 mm2 at z=22.1 (x 18.0, y 7.0), span ~4 x 2 mm
+   OVERHANG    5.1 mm2 at z=22.1 (x 9.0, y 7.0), span ~6 x 2 mm
+   OVERHANG    5.0 mm2 at z=22.0 (x 0.0, y 7.0), span ~4 x 2 mm
+  alternatives -> as exported: ovh 20/bridge 4/bed 191 | flipped: ovh 55/bridge 23/bed 186 | on +X: ovh 58/bridge 115/bed 131 | on -X: ovh 58/bridge 115/bed 131 | on +Y: ovh 4/bridge 0/bed 893 | on -Y: ovh 4/bridge 417/bed 476
+
+=== FIT_TEST_knee_horn_ear: as the thigh, knee end down (rev 4.3: tall enough for the whole 17.3 arm slot)  (vol 2.14 cm3, watertight True, [19.5  5.9 31.7] mm)
+  walls < 1.2: 0.16% of surface | 1.2-1.6: 1.82% | skins < 0.8: 0.03%
+   THIN WALL  0.76 mm at print (25.8,16.1,31.2)  [8 samples]
+   THIN WALL  0.99 mm at print (36.0,19.1,11.2)  [5 samples]
+  knife edges (<60 deg, convex): 8.4 mm total
+   KNIFE EDGE ~7.9 mm near print (30.1,13.9,31.7)
+   KNIFE EDGE ~7.9 mm near print (25.5,16.3,31.7)
+  bed contact 76 mm2 | steep overhang 8 mm2 | flat bridges 16 mm2
+   OVERHANG    7.9 mm2 at z=28.4 (x 32.2, y 17.6), span ~4 x 4 mm
+   BRIDGE      9.8 mm2 at z=15.6 (x 35.1, y 17.0), span ~6 x 6 mm
+   BRIDGE      3.0 mm2 at z=28.7 (x 32.2, y 17.6), span ~4 x 4 mm
+   BRIDGE      2.8 mm2 at z=22.2 (x 38.3, y 13.8), span ~4 x 4 mm
+  alternatives -> as exported: ovh 8/bridge 16/bed 76 | flipped: ovh 51/bridge 3/bed 79 | on +X: ovh 70/bridge 73/bed 113 | on -X: ovh 199/bridge 80/bed 3 | on +Y: ovh 0/bridge 469/bed 68 | on -Y: ovh 0/bridge 82/bed 384
+
+=== FIT_TEST_yaw_horn: upside down, as the coxa  (vol 1.78 cm3, watertight True, [18.6 28.6  5. ] mm)
+  walls < 1.2: 0.00% of surface | 1.2-1.6: 0.00% | skins < 0.8: 0.00%
+  bed contact 424 mm2 | steep overhang 0 mm2 | flat bridges 0 mm2
+  alternatives -> as exported: ovh 0/bridge 0/bed 424 | flipped: ovh 101/bridge 102/bed 261 | on +X: ovh 63/bridge 4/bed 143 | on -X: ovh 166/bridge 6/bed 1 | on +Y: ovh 16/bridge 8/bed 76 | on -Y: ovh 17/bridge 7/bed 85
+
+=== FIT_TEST_hip_pocket: as the thigh  (vol 10.37 cm3, watertight True, [21.7 38.6 36.4] mm)
+  walls < 1.2: 0.01% of surface | 1.2-1.6: 0.14% | skins < 0.8: 0.19%
+   THIN SKIN  0.16 mm at print (31.3,1.9,5.9)  [10 samples]
+   THIN SKIN  0.71 mm at print (31.2,0.0,34.6)  [5 samples]
+  bed contact 780 mm2 | steep overhang 14 mm2 | flat bridges 286 mm2
+   OVERHANG    5.0 mm2 at z=5.7 (x 31.1, y 1.9), span ~2 x 4 mm
+   OVERHANG    5.0 mm2 at z=34.2 (x 31.1, y 1.9), span ~2 x 4 mm
+   OVERHANG    4.1 mm2 at z=26.4 (x 31.1, y -14.5), span ~4 x 2 mm
+   BRIDGE    116.2 mm2 at z=31.2 (x 29.0, y -7.4), span ~2 x 2 mm
+   BRIDGE    116.2 mm2 at z=31.2 (x 33.2, y -1.2), span ~2 x 2 mm
+   BRIDGE     23.5 mm2 at z=7.4 (x 23.3, y -10.0), span ~2 x 2 mm
+   BRIDGE     23.5 mm2 at z=7.4 (x 21.8, y -6.5), span ~2 x 2 mm
+   BRIDGE      2.5 mm2 at z=34.3 (x 31.1, y 1.9), span ~2 x 4 mm
+   BRIDGE      2.5 mm2 at z=5.8 (x 31.1, y 1.9), span ~2 x 4 mm
+  alternatives -> as exported: ovh 14/bridge 286/bed 780 | flipped: ovh 293/bridge 631/bed 75 | on +X: ovh 236/bridge 850/bed 690 | on -X: ovh 708/bridge 920/bed 130 | on +Y: ovh 0/bridge 692/bed 23 | on -Y: ovh 0/bridge 710/bed 23
+
+=== FIT_TEST_partition_seat: upright, as it sits in the hub (rev 5.0): the partition rim drops onto its ledge  (vol 4.87 cm3, watertight True, [84.1 84.1 10. ] mm)
+  walls < 1.2: 8.20% of surface | 1.2-1.6: 0.00% | skins < 0.8: 0.00%
+   THIN WALL  1.08 mm at print (-0.1,1.7,9.0)  [655 samples]
+  bed contact 415 mm2 | steep overhang 0 mm2 | flat bridges 3 mm2
+   BRIDGE      2.5 mm2 at z=1.0 (x -0.0, y 0.0), span ~84 x 84 mm
+  alternatives -> as exported: ovh 0/bridge 3/bed 415 | flipped: ovh 0/bridge 651/bed 259 | on +X: ovh 873/bridge 206/bed 84 | on -X: ovh 873/bridge 206/bed 84 | on +Y: ovh 876/bridge 198/bed 73 | on -Y: ovh 876/bridge 189/bed 83
+
+=== FIT_TEST_partition_rim: flat (rev 5.0): drop it into the seat  (vol 1.70 cm3, watertight True, [80.3 79.8  1.6] mm)
+  walls < 1.2: 0.45% of surface | 1.2-1.6: 0.31% | skins < 0.8: 0.00%
+   THIN WALL  1.14 mm at print (-0.0,35.7,0.8)  [16 samples]
+   THIN WALL  1.14 mm at print (-30.9,-17.6,0.8)  [12 samples]
+   THIN WALL  1.15 mm at print (30.4,-18.1,0.8)  [8 samples]
+  knife edges (<60 deg, convex): 0.0 mm total
+  bed contact 973 mm2 | steep overhang 0 mm2 | flat bridges 0 mm2
+  alternatives -> as exported: ovh 0/bridge 0/bed 973 | flipped: ovh 0/bridge 0/bed 1080 | on +X: ovh 120/bridge 44/bed 10 | on -X: ovh 120/bridge 44/bed 10 | on +Y: ovh 128/bridge 48/bed 1 | on -Y: ovh 128/bridge 45/bed 1
+
+=== FIT_TEST_knee_pocket: on its inner face like the shin (rev 4.5): support the ceiling, push the knee servo in from above  (vol 11.53 cm3, watertight False, [39.4 39.3 21.7] mm)
+  walls < 1.2: 0.15% of surface | 1.2-1.6: 0.16% | skins < 0.8: 0.05%
+   THIN WALL  0.02 mm at print (-73.7,-12.0,10.7)  [4 samples]
+   THIN WALL  0.17 mm at print (-46.5,2.5,11.0)  [8 samples]
+   THIN SKIN  0.06 mm at print (-74.9,-12.1,10.8)  [4 samples]
+  bed contact 784 mm2 | steep overhang 190 mm2 | flat bridges 882 mm2
+   OVERHANG   85.3 mm2 at z=2.0 (x -70.2, y -5.7), span ~8 x 2 mm
+   OVERHANG   85.3 mm2 at z=2.1 (x -70.4, y 4.1), span ~6 x 2 mm
+   OVERHANG    8.1 mm2 at z=12.8 (x -74.4, y -12.7), span ~4 x 2 mm
+   OVERHANG    5.0 mm2 at z=11.5 (x -45.7, y 1.9), span ~4 x 4 mm
+   OVERHANG    4.1 mm2 at z=12.2 (x -65.7, y -14.5), span ~4 x 2 mm
+   OVERHANG    2.4 mm2 at z=13.8 (x -43.2, y 12.2), span ~2 x 4 mm
+   BRIDGE    337.6 mm2 at z=17.3 (x -64.5, y -4.4), span ~2 x 2 mm
+   BRIDGE    337.6 mm2 at z=17.3 (x -56.3, y 4.8), span ~2 x 2 mm
+   BRIDGE     41.8 mm2 at z=13.3 (x -42.7, y -10.0), span ~2 x 2 mm
+   BRIDGE     41.8 mm2 at z=13.3 (x -45.4, y -6.5), span ~2 x 2 mm
+   BRIDGE     28.9 mm2 at z=0.9 (x -66.5, y -5.7), span ~4 x 2 mm
+   BRIDGE     28.9 mm2 at z=0.9 (x -66.8, y 4.1), span ~2 x 2 mm
+  alternatives -> as exported: ovh 190/bridge 882/bed 784 | flipped: ovh 852/bridge 848/bed 221 | on +X: ovh 67/bridge 630/bed 10 | on -X: ovh 9/bridge 64/bed 791 | on +Y: ovh 0/bridge 704/bed 74 | on -Y: ovh 0/bridge 729/bed 73
+
+=== FIT_TEST_lid_snap_hub: lid snap: upright like the hub; the groove is inside the top  (vol 6.52 cm3, watertight True, [84.1 84.1 17. ] mm)
+  walls < 1.2: 7.14% of surface | 1.2-1.6: 1.06% | skins < 0.8: 0.00%
+   THIN WALL  1.08 mm at print (0.2,3.1,3.6)  [571 samples]
+  bed contact 415 mm2 | steep overhang 0 mm2 | flat bridges 37 mm2
+   BRIDGE     21.2 mm2 at z=10.5 (x 0.0, y -41.1), span ~16 x 2 mm
+   BRIDGE     15.4 mm2 at z=7.9 (x -35.6, y -20.6), span ~6 x 10 mm
+  alternatives -> as exported: ovh 0/bridge 37/bed 415 | flipped: ovh 0/bridge 166/bed 262 | on +X: ovh 1564/bridge 398/bed 142 | on -X: ovh 1569/bridge 398/bed 142 | on +Y: ovh 1604/bridge 352/bed 81 | on -Y: ovh 1604/bridge 300/bed 140
+
+=== FIT_TEST_lid_snap_lid: lid snap: upside down like the lid; push it into FIT_TEST_lid_snap_hub until it clicks  (vol 3.85 cm3, watertight True, [84.1 84.1 18. ] mm)
+  walls < 1.2: 1.27% of surface | 1.2-1.6: 10.45% | skins < 0.8: 0.00%
+   THIN WALL  1.03 mm at print (20.1,34.2,15.1)  [35 samples]
+   THIN WALL  1.11 mm at print (-39.5,0.1,14.9)  [34 samples]
+   THIN WALL  1.12 mm at print (20.0,-34.2,14.7)  [33 samples]
+  knife edges (<60 deg, convex): 5.6 mm total
+   KNIFE EDGE ~1.0 mm near print (23.5,31.9,3.1)
+   KNIFE EDGE ~1.0 mm near print (23.5,-31.9,3.1)
+   KNIFE EDGE ~1.0 mm near print (15.9,36.3,3.2)
+   KNIFE EDGE ~1.0 mm near print (15.9,-36.3,3.2)
+   KNIFE EDGE ~0.9 mm near print (-39.4,4.5,3.1)
+  bed contact 415 mm2 | steep overhang 0 mm2 | flat bridges 8 mm2
+   BRIDGE      7.7 mm2 at z=3.5 (x -0.0, y 0.0), span ~84 x 84 mm
+  alternatives -> as exported: ovh 0/bridge 8/bed 415 | flipped: ovh 20/bridge 780/bed 23 | on +X: ovh 742/bridge 253/bed 34 | on -X: ovh 735/bridge 266/bed 34 | on +Y: ovh 817/bridge 221/bed 33 | on -Y: ovh 817/bridge 227/bed 27
+
+=== FIT_TEST_yaw_cradle: upright like the hub (floor on the bed): drop a yaw servo in, screw its ears down  (vol 8.83 cm3, watertight True, [36.1 45.3 25.2] mm)
+  walls < 1.2: 0.12% of surface | 1.2-1.6: 0.65% | skins < 0.8: 0.00%
+   THIN WALL  0.88 mm at print (27.8,30.0,12.6)  [3 samples]
+   THIN WALL  1.02 mm at print (39.8,-8.4,11.3)  [4 samples]
+  knife edges (<60 deg, convex): 20.1 mm total
+   KNIFE EDGE ~20.1 mm near print (27.3,29.9,15.2)
+  bed contact 772 mm2 | steep overhang 0 mm2 | flat bridges 72 mm2
+   BRIDGE     70.3 mm2 at z=1.6 (x 36.5, y 11.8), span ~16 x 40 mm
+  alternatives -> as exported: ovh 0/bridge 72/bed 772 | flipped: ovh 9/bridge 608/bed 68 | on +X: ovh 1940/bridge 312/bed 0 | on -X: ovh 1884/bridge 198/bed 171 | on +Y: ovh 727/bridge 11/bed 0 | on -Y: ovh 715/bridge 4/bed 0

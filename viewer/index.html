@@ -1,0 +1,406 @@
+<meta charset="utf-8">
+<title>CanBot Rev 5.0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: workbench. Big orbitable stage + control rail on top, then a two-column spec sheet (electronics map, parts list, notes); stacks on phones */
+:root{
+  --bg:#eceef3; --panel:#ffffff; --ink:#131a2c; --muted:#5a6377; --line:#d4d8e2; --soft:#f4f5f9;
+  --accent:#2441c4; --accent-ink:#ffffff; --scene:#e2e5ed; --floor:#d9dde7; --grid:#bfc5d3; --gridc:#9aa3b8;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1017; --panel:#151923; --ink:#e5e8f1; --muted:#8f98ac; --line:#262c3a; --soft:#11151e;
+  --accent:#8196ff; --accent-ink:#0d1017; --scene:#11151e; --floor:#141924; --grid:#252c3c; --gridc:#36405a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1017; --panel:#151923; --ink:#e5e8f1; --muted:#8f98ac; --line:#262c3a; --soft:#11151e;
+  --accent:#8196ff; --accent-ink:#0d1017; --scene:#11151e; --floor:#141924; --grid:#252c3c; --gridc:#36405a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1200px;margin:0 auto;display:grid;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,7vw,64px);line-height:.9;margin:4px 0 0;letter-spacing:.01em;text-wrap:balance}
+.lede{margin:0;max-width:56ch;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:var(--scene);border:1px solid var(--line);border-radius:10px;overflow:hidden;height:min(72vh,640px);min-height:360px;max-width:100%}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.status{position:absolute;left:14px;bottom:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none;display:flex;gap:10px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hint{position:absolute;right:14px;top:12px;font-family:var(--f-mono);font-size:11px;color:var(--muted);pointer-events:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;color:var(--muted);background:var(--scene)}
+aside{display:grid;gap:14px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:12px;min-width:0;align-content:start}
+.card h2{font-family:var(--f-display);font-weight:600;font-size:20px;letter-spacing:.03em;text-transform:uppercase;margin:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 15px/1 var(--f-body);padding:12px 8px;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button:focus-visible,.toggle input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 18px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer}
+.toggle input{accent-color:var(--accent);width:16px;height:16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.joints{font-family:var(--f-mono);font-size:13px}
+.joints th{font-weight:500;color:var(--muted);text-align:right;padding:4px 0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.joints th:first-child,.joints td:first-child{text-align:left}
+.joints td{text-align:right;padding:6px 0;border-top:1px solid var(--line)}
+.joints .pin{display:block;color:var(--muted);font-size:10.5px}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:880px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:baseline}
+.sw{width:12px;height:12px;border-radius:3px;transform:translateY(2px)}
+.legend b{font-weight:600}
+.legend span.z{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.legend p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.bom-wrap{overflow-x:auto}
+.bom{font-size:13.5px;min-width:520px}
+.bom th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
+.bom td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bom td.q{font-family:var(--f-mono);white-space:nowrap}
+.bom tr.grp td{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:14px;border-bottom:0}
+.bom small{color:var(--muted);display:block;font-size:12px}
+.bom a{color:var(--accent)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.5px}
+dt{color:var(--muted)}
+dd{margin:0;text-align:right;font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.notes{margin:0;padding-left:18px;display:grid;gap:8px;font-size:14px}
+.notes li::marker{color:var(--accent)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+.cmp{font-size:13.5px}
+.cmp th{text-align:right;font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 0 6px}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp td{text-align:right;padding:6px 0 6px 8px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.cmp td:first-child{font-family:var(--f-body);font-size:13px;white-space:normal;padding-left:0;color:var(--muted)}
+.cmp td.new{color:var(--ink);font-weight:500}
+.tag{position:absolute;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);pointer-events:none;transform:translate(-50%,0);white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Design rev 5.0 · shorter shin · Feetech SCS0009 bus servos · 9 DOF</p>
+      <h1>CanBot 5.0</h1>
+    </div>
+    <p class="lede">Rev 5.0 drops the 1 L can size. The shin is cut from 65.7 to 40 mm, so the can is 187.1 mm tall instead of 204.8, stands lower and amplifies knee backlash less. The top section grows by 8 mm and gets a partition with wire holes. Rev 4.7 stands beside it in grey for comparison.</p>
+  </header>
+
+  <div class="grid">
+    <div class="stage" id="stage">
+      <div class="hint">drag to orbit · scroll to zoom</div>
+      <div class="tag" id="tag-new">rev 5.0 · 187.1 mm</div>
+      <div class="tag" id="tag-old">rev 4.7 · 204.8 mm</div>
+      <div class="status"><span class="dot"></span><span id="status">Can mode</span></div>
+      <div class="loading" id="loading">Loading meshes…</div>
+    </div>
+
+    <aside>
+      <section class="card">
+        <h2>Mode</h2>
+        <div class="seg" role="group" aria-label="Robot mode">
+          <button id="m-can" aria-pressed="true">Can</button>
+          <button id="m-stand" aria-pressed="false">Stand</button>
+          <button id="m-walk" aria-pressed="false">Walk</button>
+        </div>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="compare" checked> Rev 4.7 beside it</label>
+          <label class="toggle"><input type="checkbox" id="xray"> X-ray</label>
+          <label class="toggle"><input type="checkbox" id="explode"> Explode</label>
+          <label class="toggle"><input type="checkbox" id="turntable"> Turntable</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Servo commands, rev 5.0</h2>
+        <table class="joints">
+          <thead><tr><th>Leg</th><th>Yaw</th><th>Lift</th><th>Knee</th></tr></thead>
+          <tbody id="joints">
+            <tr><td>A · 30°</td><td>0°<span class="pin">ID 1</span></td><td>0°<span class="pin">ID 2</span></td><td>0°<span class="pin">ID 3</span></td></tr>
+            <tr><td>B · 150°</td><td>0°<span class="pin">ID 4</span></td><td>0°<span class="pin">ID 5</span></td><td>0°<span class="pin">ID 6</span></td></tr>
+            <tr><td>C · 270°</td><td>0°<span class="pin">ID 7</span></td><td>0°<span class="pin">ID 8</span></td><td>0°<span class="pin">ID 9</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">Rev 5.0 stands at lift 80° / knee 90° (rev 4.7: 85 / 85). Joint limits are unchanged: lift and knee 0–120°, yaw ±25°.</p>
+      </section>
+
+      <section class="card">
+        <h2>Rev 4.7 → 5.0</h2>
+        <table class="cmp">
+          <thead><tr><th></th><th>4.7</th><th>5.0</th></tr></thead>
+          <tbody><tr><td>Can height</td><td>204.8</td><td class="new">187.1 mm</td></tr><tr><td>Shin, knee axis to floor</td><td>65.7</td><td class="new">40.0 mm</td></tr><tr><td>Space above the ring board</td><td>31.6</td><td class="new">35.6 mm</td></tr><tr><td>Mass (sim, 20 g servos)</td><td>511</td><td class="new">465 g</td></tr><tr><td>Hub height standing</td><td>88</td><td class="new">67 mm</td></tr><tr><td>Tilt before it tips over</td><td>28</td><td class="new">31°</td></tr><tr><td>Foot slop per 1° knee play</td><td>1.15</td><td class="new">0.70 mm</td></tr><tr><td>Foot slop per 1° hip play</td><td>1.54</td><td class="new">1.16 mm</td></tr><tr><td>Unfold peak, % of stall</td><td>97</td><td class="new">70%</td></tr><tr><td>Stand hold, % of stall</td><td>20</td><td class="new">29%</td></tr><tr><td>Walk</td><td>28</td><td class="new">31 mm/s</td></tr><tr><td>Getup, 24 lying angles</td><td>23 / 24</td><td class="new">24 / 24</td></tr><tr><td>Getup retries (mean)</td><td>0.88</td><td class="new">0.12</td></tr><tr><td>Getup on a slippery floor</td><td>17 / 24</td><td class="new">24 / 24</td></tr></tbody>
+        </table>
+        <p class="note">From the MuJoCo sim rebuilt from each CAD (20 g servos, 3 A buck unless noted). Hardware not tested.</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <h2>Top section, rev 5.0</h2>
+      <ul class="legend">
+        <li><i class="sw" style="background:#2a3550"></i><div><b>Yaw servos ×3</b><p>Unchanged from rev 4.7: upside down between crush-rib walls, leads up from the far end of the case.</p></div><span class="z">z 110–136</span></li>
+        <li><i class="sw" style="background:#4b5161"></i><div><b>Partition</b><p>New printed plate. Drops onto the old deck ledge and closes off the servo bay. A keyhole from the centre (13 mm wide, 23 mm long) sits over the leg-cable column, three rim notches take the yaw leads, and three posts carry the ring board 2.4 mm above it.</p></div><span class="z">z 144–148</span></li>
+        <li><i class="sw" style="background:#1f7a52"></i><div><b>Ring board Ø73.7</b><p>On the partition's three posts (M2 self-tappers), with the same keyhole. USB-C port and switch slot moved up with it.</p></div><span class="z">z 148</span></li>
+        <li><i class="sw" style="background:#7b3fb0"></i><div><b>Board parts up to 10 mm tall</b><p>Real-size Pololu D42V55F6 buck (25.4 × 25.4), 1000 µF cap (Ø10), XIAO ESP32-S3 and six bus headers all fit.</p></div><span class="z">z 150–160</span></li>
+        <li><i class="sw" style="background:#d9b84a"></i><div><b>2S LiPo up to 57 × 31 × 14</b><p>On a 1.6 mm shelf above the board parts. Real 450 mAh packs (53–56 mm) now fit; rev 4.7 only had room for 45 mm.</p></div><span class="z">z 160–176</span></li>
+      </ul>
+      <p class="note">Heights from the floor in can mode. The ring board itself still has to be designed. The battery shelf is a reserved space, not a part yet.</p>
+    </section>
+
+    <section class="card">
+      <h2>What changed and why</h2>
+      <ul class="notes"><li><b>Shin cut to 40 mm.</b> The knee servo only fills the top 25 mm of the shin; the solid block under it is gone. The knee, thigh, hip, coxa, pins and every pocket are untouched, so nothing above the shin moves relative to anything else.</li><li><b>Why 40 and not shorter or longer.</b> Four lengths went through the full CAD check suite (all pass) and a MuJoCo sim rebuilt from each CAD with its getup moves re-tuned. 40 mm got up from all 24 lying angles with almost no retries and stayed 24/24 with weaker servos, 10% more mass and a slippery or grippy floor. 32 mm also got up 24/24 but needed a retry about every second time and would leave only 5 mm of floor under the knee lead passage. Today's 65.7 mm re-tuned to 23/24.</li><li><b>Backlash.</b> Each degree of play in a knee servo now moves the foot 0.70 mm instead of 1.15. Hip play acts through the thigh plus the shin, so it drops by about a quarter. Yaw play is unchanged.</li><li><b>Lower and steadier.</b> The centre of mass sits 14 mm lower standing, so it can lean 31° before tipping instead of 28°, even with the slightly narrower stand.</li><li><b>New stand, 80 / 90.</b> With the short shin the old 85 / 85 stand walks slower (23 mm/s), because the feet sit wide. 80 / 90 pulls them in to a 77 mm circle and walks at 31 mm/s. Holding it costs 29% of stall (85 / 85: 13%).</li><li><b>Top section +8 mm, with a partition.</b> A printed plate drops onto the old deck ledge and closes off the servo bay. Wires pass through a centre keyhole and three rim notches. The ring board screws onto its posts and the real buck, a Ø10 cap and a 57 mm 2S pack now fit, which rev 4.7 could not hold.</li><li><b>Still to do.</b> Nothing here has been printed. The ring board is still undesigned, and the battery shelf is reserved space, not a part. The sim uses 20 g servos and the rev 4.7 joint geometry.</li></ul>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Reprint for rev 5.0</h2>
+    <div class="bom-wrap">
+      <table class="bom">
+        <thead><tr><th>Part</th><th>Qty</th><th>Change</th><th>On the bed</th></tr></thead>
+        <tbody><tr><td>Shin</td><td class="q">3</td><td>40 mm shin, same pocket, window, spines and pin hole</td><td>On its flat inner face, supports on, as rev 4.7</td></tr><tr><td>Foot pad (TPU)</td><td class="q">3</td><td>Same shape, moved up with the new floor</td><td>Flat</td></tr><tr><td>Hub</td><td class="q">1</td><td>Wall 9.4 mm taller; USB-C and switch openings 4 mm higher</td><td>Floor down</td></tr><tr><td>Lid</td><td class="q">1</td><td>Same dome, shorter skirt</td><td>Upside down</td></tr><tr><td>Partition</td><td class="q">1</td><td>New</td><td>Flat, posts up</td></tr><tr><td>Fit coupons</td><td class="q">2</td><td>FIT_TEST_partition_seat + FIT_TEST_partition_rim</td><td>Print these first</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">Coxa, thigh, knee post, pins (ear 3.05) and every servo, horn and screw carry over unchanged. Print the fit coupons first.</p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script>
+(function(){
+const PI=Math.PI, D2R=PI/180;
+const SC=84.1/66.2;
+const STAND5=[80,90], STAND4=[85,85];
+const FREQ=0.8, STRIDE=24*SC, LIFT=10*SC, SWAY=6*SC, GAP=95;
+const LEG=[30,150,270].map(a=>a*D2R);
+
+const stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(34,1,1,5000);
+camera.position.set(330,240,-470);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.target.set(0,90,0); controls.enableDamping=true;
+controls.minDistance=150; controls.maxDistance=1300; controls.maxPolarAngle=PI*0.49; controls.autoRotateSpeed=1.1;
+scene.add(new THREE.HemisphereLight(0xf2f5ff,0x50566a,0.9));
+const sun=new THREE.DirectionalLight(0xffffff,1.0); sun.position.set(160,300,-140); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-220,right:220,top:220,bottom:-220,near:10,far:800}); sun.shadow.bias=-0.0006;
+scene.add(sun);
+const fill=new THREE.DirectionalLight(0xc8d4ff,0.45); fill.position.set(-220,140,220); scene.add(fill);
+const floorMat=new THREE.MeshStandardMaterial({color:0xdddddd,roughness:1});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(5000,5000),floorMat); floor.rotation.x=-PI/2; floor.receiveShadow=true; scene.add(floor);
+let grid=null;
+function makeGrid(c1,c2){ if(grid) scene.remove(grid); grid=new THREE.GridHelper(1400,70,c2,c1); grid.position.y=0.05; scene.add(grid); }
+
+const shellMats=[];
+function shell(color,metal=0.3,rough=0.42){ const m=new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough}); shellMats.push(m); return m; }
+const matSet=(old)=>({
+  hub:shell(old?0x8b93a6:0x2441c4), lid:shell(old?0xb9bec8:0xcdd2dc,0.65,0.3), leg:shell(old?0x9aa1b2:0x2747cf), coxa:shell(old?0x6b7080:0x3a3f4b,0.2,0.6), pad:shell(0x16181d,0,0.9),
+  part:shell(old?0x9aa1b2:0x4b5161,0.1,0.6),
+  servo:new THREE.MeshStandardMaterial({color:0x1b1f27,metalness:0.2,roughness:0.55}),
+  servoYaw:new THREE.MeshStandardMaterial({color:0x2a3550,metalness:0.2,roughness:0.55}),
+  horn:new THREE.MeshStandardMaterial({color:0xf2f2ee,roughness:0.5}),
+  pcb:new THREE.MeshStandardMaterial({color:0x1f7a52,roughness:0.6}),
+  mcu:new THREE.MeshStandardMaterial({color:0xb8bcc6,metalness:0.7,roughness:0.3}),
+  bat:new THREE.MeshStandardMaterial({color:0xd9b84a,metalness:0.4,roughness:0.35}),
+  sw:new THREE.MeshStandardMaterial({color:0x3c4148,roughness:0.6}),
+  cap:new THREE.MeshStandardMaterial({color:0x22306e,roughness:0.4}),
+  buck:new THREE.MeshStandardMaterial({color:0x7b3fb0,roughness:0.5}),
+  pin:new THREE.MeshStandardMaterial({color:0xe11d48,roughness:0.5}),
+});
+const leadMat=new THREE.MeshStandardMaterial({color:0xe2742b,roughness:0.6});
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function tube(parent,pts,r=0.55){ const c=new THREE.CatmullRomCurve3(pts,false,'catmullrom',0.1); const m=new THREE.Mesh(new THREE.TubeGeometry(c,Math.max(8,pts.length*8),r,6,false),leadMat); parent.add(m); return m; }
+
+function labelTex(d,rev){
+  const W=2048,Hc=360,c=document.createElement('canvas'); c.width=W; c.height=Hc; const g=c.getContext('2d');
+  const z0=d.ZH+3.0, z1=d.LIDZ-0.6, span=z1-z0, circ=2*PI*(d.RO+0.08);
+  const U=deg=>((deg+30)/360)*W, Y=z=>(z1-z)/span*Hc, mm=W/circ;
+  g.fillStyle=rev==='5.0'?'#2441c4':'#7d8597'; g.fillRect(0,0,W,Hc);
+  g.fillStyle='rgba(255,255,255,.92)'; g.fillRect(0,10,W,5); g.fillRect(0,Hc-15,W,5);
+  g.textBaseline='middle';
+  const word=(deg)=>{ const x=U(deg); g.save(); g.fillStyle='#fff'; g.font='700 170px "Barlow Condensed","Arial Narrow",sans-serif'; g.textAlign='center'; g.fillText('CANBOT',x,Hc*0.45);
+    g.font='500 40px "IBM Plex Mono",monospace'; g.fillStyle='rgba(255,255,255,.8)'; g.fillText('9 DOF · rev '+rev+' · SCS0009',x,Hc*0.82); g.restore(); };
+  word(150); word(270);
+  g.globalCompositeOperation='destination-out';
+  const rect=(deg,w,z,h)=>{ g.fillRect(U(deg)-w/2*mm,Y(z+h/2),w*mm,h*mm); };
+  rect(210,10,d.BOARDZ+1.6+2.0,4.4); rect(270,13.6,d.USBZ,7.6);
+  const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=8; return t;
+}
+
+const root=new THREE.Group(); root.rotation.x=-PI/2; scene.add(root);
+function makeRobot(d,old,stand){
+  const R={d,old,M:matSet(old)};
+  R.L1=d.HIPZ-d.KNZ; R.L2=d.KNZ; R.HIP_DX=d.AX-d.YAWX; R.HIP_DZ=d.HIPZ-d.ZH;
+  R.SL=stand[0]*D2R; R.SK=stand[1]*D2R;
+  const sr=R.L1*Math.sin(R.SL)-R.L2*Math.sin(R.SK-R.SL), sv=-R.L1*Math.cos(R.SL)-R.L2*Math.cos(R.SK-R.SL);
+  R.RF=d.AX+sr; R.HB=-R.HIP_DZ-sv;
+  R.place=new THREE.Group(); root.add(R.place);
+  R.body=new THREE.Group(); R.place.add(R.body);
+  R.lidG=new THREE.Group(); R.body.add(R.lidG); R.elecG=new THREE.Group(); R.body.add(R.elecG);
+  R.labelMat=new THREE.MeshStandardMaterial({map:labelTex(d,old?'4.7':'5.0'),transparent:true,alphaTest:0.5,metalness:0.25,roughness:0.45,side:THREE.DoubleSide});
+  const LZ0=d.ZH+3.0, LZ1=d.LIDZ-0.6;
+  const sg=new THREE.CylinderGeometry(d.RO+0.08,d.RO+0.08,LZ1-LZ0,128,1,true,PI/3,2*PI); sg.rotateX(PI/2);
+  R.sleeve=new THREE.Mesh(sg,R.labelMat); R.sleeve.position.z=(LZ0+LZ1)/2-d.ZH; R.body.add(R.sleeve);
+  R.legs=LEG.map(th=>{
+    const base=new THREE.Group(); base.rotation.z=th; R.body.add(base);
+    const yaw=new THREE.Group(); yaw.position.set(d.YAWX,0,0); base.add(yaw);
+    const hipFix=new THREE.Group(); hipFix.position.set(R.HIP_DX,0,R.HIP_DZ); yaw.add(hipFix);
+    const hip=new THREE.Group(); hip.position.set(R.HIP_DX,0,R.HIP_DZ); yaw.add(hip);
+    const kneeFix=new THREE.Group(); kneeFix.position.set(0,0,-R.L1); hip.add(kneeFix);
+    const knee=new THREE.Group(); knee.position.set(0,0,-R.L1); hip.add(knee);
+    return {th,base,yaw,hipFix,hip,kneeFix,knee,a:{y:0,p:0,k:0}};
+  });
+  // leads (wire check routes), in joint frames
+  const FX=d.X_IN-0.4-d.AX, LY=-8.66, top=d.BOARDZ-d.ZH;
+  const WR=[19.5*SC-d.AX, d.KNZ+14.3*SC-d.HIPZ], KN2=d.KNZ+23.3*SC-d.HIPZ;
+  R.legs.forEach(L=>{
+    tube(L.hip,[V(0,LY,-17.35),V(0,LY,-18.9),V(-3,LY,-19.1),V(FX+0.8,LY,-19.1),V(FX,LY,-17),V(FX,LY,-1)]);
+    tube(L.knee,[V(0,LY,-17.35),V(0,LY,-18.9),V(-3,LY,-19.1),V(FX+0.8,LY,-19.1),V(FX,LY,-17),V(FX,LY,-1)]);
+    tube(L.hip,[V(WR[0],LY,WR[1]),V(FX,LY,KN2),V(FX,LY,-6),V(FX,LY,-1)]);
+    const sp=new THREE.Mesh(new THREE.SphereGeometry(1.3,12,8),leadMat); sp.position.set(FX,LY,-1); L.hip.add(sp);
+    tube(L.base,[V(23.2,-17.72,22.4),V(22.7,-19.6,22.8),V(22.4,-19.7,26),V(18,-13,top-2.5),V(10,-5,top-0.2),V(5,0,top+0.2)]);
+    L.loops=[{a:[L.hip,V(FX,LY,-1)],b:[R.body,V(0,0,0)],r:0.75},{a:[L.knee,V(FX,LY,-1)],b:[L.hip,V(WR[0],LY,WR[1])],r:0.55}].map(o=>({...o,mesh:null}));
+  });
+  tube(R.body,[V(0,0,-1),V(0,0,top/2),V(0,0,top)],1.8);
+  return R;
+}
+
+const loader=new THREE.STLLoader();
+function b64(s){ const bin=atob(s), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u.buffer; }
+function add(parent,geo,mat,shadow=true){ const m=new THREE.Mesh(geo,mat); m.castShadow=shadow; m.receiveShadow=shadow; parent.add(m); return m; }
+let robots=[], ready=false;
+fetch('models.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(D=>{
+  const cache={}; const G=n=>{ if(!cache[n]){ const g=loader.parse(b64(D[n])); g.computeVertexNormals(); cache[n]=g; } return cache[n]; };
+  const R5=makeRobot(D.dims,false,STAND5), R4=makeRobot(D.old_dims,true,STAND4);
+  [[R5,''],[R4,'old_']].forEach(([R,p])=>{
+    const g=n=>G(D[p+n]?p+n:n), M=R.M;
+    add(R.body,g('hub'),M.hub); add(R.lidG,g('lid'),M.lid); add(R.body,G('servo_case_yaw'),M.servoYaw);
+    if(!R.old) add(R.body,G('partition'),M.part);
+    [['el_pcb','pcb'],['el_mcu','mcu'],['el_battery','bat'],['el_switch','sw'],['el_capacitor','cap'],['el_buck','buck']].forEach(([n,m])=>add(R.elecG,g(n),M[m]));
+    R.legs.forEach(L=>{
+      add(L.yaw,G('coxa'),M.coxa); add(L.yaw,G('servo_horn_yaw'),M.horn);
+      add(L.hipFix,G('servo_horn_hip'),M.horn); add(L.hipFix,G('pin_hip'),M.pin);
+      add(L.hip,G('thigh'),M.leg); add(L.hip,G('servo_case_hip'),M.servo);
+      add(L.kneeFix,G('servo_horn_knee'),M.horn); add(L.kneeFix,G('pin_knee'),M.pin);
+      add(L.knee,g('shin'),M.leg); add(L.knee,g('pad'),M.pad); add(L.knee,G('servo_case_knee'),M.servo);
+    });
+  });
+  robots=[R5,R4]; ready=true; layout();
+  document.fonts && document.fonts.ready.then(()=>robots.forEach(R=>{ R.labelMat.map=labelTex(R.d,R.old?'4.7':'5.0'); R.labelMat.needsUpdate=true; }));
+  document.getElementById('loading').hidden=true;
+}).catch(()=>{ document.getElementById('loading').textContent='The model files could not be loaded. Reload the page to try again.'; });
+
+const tmpA=new THREE.Vector3(), tmpB=new THREE.Vector3();
+function updateLeads(){
+  scene.updateMatrixWorld();
+  robots.forEach(R=>R.legs.forEach(L=>L.loops.forEach(o=>{
+    const A=o.a[0].localToWorld(tmpA.copy(o.a[1])).clone(), B=o.b[0].localToWorld(tmpB.copy(o.b[1])).clone();
+    const M1=A.clone().lerp(B,0.5); M1.y-=Math.min(11,0.25*A.distanceTo(B)+2);
+    const g=new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(A,M1,B),16,o.r||0.55,6,false);
+    if(o.mesh){ o.mesh.geometry.dispose(); o.mesh.geometry=g; } else { o.mesh=new THREE.Mesh(g,leadMat); scene.add(o.mesh); }
+    o.mesh.visible=R.place.visible;
+  })));
+}
+
+function ik(R,r,v){
+  const L1=R.L1,L2=R.L2, d=Math.min(Math.max(Math.hypot(r,v),Math.abs(L1-L2)+0.5),L1+L2-0.5);
+  const a=Math.atan2(r,-v), g=Math.acos((L1*L1+d*d-L2*L2)/(2*L1*d)), b=Math.acos((L1*L1+L2*L2-d*d)/(2*L1*L2));
+  return {p:a+g,k:PI-b};
+}
+let mode='can', t=0, w=0, phase=0, bx=0, explode=0, explodeT=0, compare=true, xray=false;
+const smooth=x=>x*x*(3-2*x);
+const status=document.getElementById('status');
+function pose(R,e){
+  const d=R.d; let sx=0, sy=0, bz;
+  if(t<1){
+    const p=e*R.SL, k=e*Math.min(R.SL,R.SK)+smooth(Math.max(0,(t-0.55)/0.45))*Math.max(R.SK-R.SL,0);
+    R.legs.forEach(L=>{ L.a.y=0; L.a.p=p; L.a.k=k; });
+    bz=-R.HIP_DZ+R.L1*Math.cos(p)+R.L2*Math.cos(k-p);
+  } else {
+    const S=STRIDE*w, Hh=LIFT*w;
+    const feet=R.legs.map((L,i)=>{ const q=(phase+i/3)%1; let off,lift=0;
+      if(q<2/3){ off=S/2-S*q*1.5; } else { const s=(q-2/3)*3; off=-S/2+S*smooth(s); lift=Hh*Math.sin(PI*s); } return {off,lift}; });
+    R.legs.forEach((L,i)=>{ if(Hh>0){ const k=SWAY*w*feet[i].lift/Hh; sx-=k*Math.cos(L.th); sy-=k*Math.sin(L.th);} });
+    bz=R.HB-(Hh>0?1.2*feet.reduce((a,f)=>a+f.lift,0)/Hh:0);
+    R.legs.forEach((L,i)=>{ const f=feet[i];
+      const rx=R.RF*Math.cos(L.th)+f.off-sx, ry=R.RF*Math.sin(L.th)-sy, rz=f.lift-bz;
+      const lx=rx*Math.cos(L.th)+ry*Math.sin(L.th), ly=-rx*Math.sin(L.th)+ry*Math.cos(L.th);
+      const dx=lx-d.YAWX, yaw=Math.atan2(ly,dx), s=ik(R,Math.hypot(dx,ly)-R.HIP_DX, rz-R.HIP_DZ);
+      L.a.y=yaw; L.a.p=s.p; L.a.k=s.k; });
+  }
+  R.body.position.set(sx,sy,bz);
+  const ex=explode;
+  R.legs.forEach(L=>{ L.yaw.rotation.z=L.a.y; L.hip.rotation.y=-L.a.p; L.knee.rotation.y=L.a.k;
+    L.yaw.position.x=d.YAWX+18*ex; L.hip.position.x=L.hipFix.position.x=R.HIP_DX+10*ex; L.knee.position.z=L.kneeFix.position.z=-R.L1-15*ex; });
+  R.lidG.position.z=62*ex; R.elecG.position.z=34*ex; R.sleeve.visible=!xray;
+}
+function layout(){
+  if(!ready) return;
+  robots[1].place.visible=compare;
+  const ux=0.82, uy=-0.57;   // across the default view
+  robots[0].place.position.set(compare?GAP*ux:0,compare?GAP*uy:0,0); robots[1].place.position.set(-GAP*ux,-GAP*uy,0);
+  document.getElementById('tag-old').hidden=!compare;
+}
+function update(dt){
+  if(mode==='can'){ if(w>0) w=Math.max(0,w-dt/0.6); else t=Math.max(0,t-dt/1.8); }
+  else if(t<1) t=Math.min(1,t+dt/1.8);
+  else w = mode==='walk' ? Math.min(1,w+dt/0.7) : Math.max(0,w-dt/0.7);
+  explode += (explodeT-explode)*Math.min(1,dt*5);
+  if(t>=1){ phase=(phase+dt*FREQ)%1; bx+=STRIDE*w*1.5*FREQ*dt; }
+  const e=smooth(t);
+  robots.forEach(R=>pose(R,e));
+  if(grid) grid.position.x=-(((bx%20)+20)%20);
+  const R5=robots[0];
+  status.textContent = !R5 ? 'Loading' : t===0 ? (explode>0.05?'Exploded · can mode':'Can mode') : t<1 ? 'Transforming' : w>0.01 ? 'Walking · ripple gait' : 'Standing · hub '+Math.round(R5.HB)+' mm up';
+}
+const tags=[document.getElementById('tag-new'),document.getElementById('tag-old')], tv=new THREE.Vector3();
+function placeTags(){
+  robots.forEach((R,i)=>{ const el=tags[i]; if(!R.place.visible){ el.hidden=true; return; } el.hidden=false;
+    R.place.localToWorld(tv.set(0,0,R.d.H+14)); tv.project(camera);
+    el.style.left=((tv.x+1)/2*stage.clientWidth)+'px'; el.style.top=((1-tv.y)/2*stage.clientHeight-8)+'px'; });
+}
+const rows=[...document.querySelectorAll('#joints tr')];
+const fmt=r=>{ const d=Math.round(r/D2R); return (d>0?'+':d<0?'−':'')+Math.abs(d)+'°'; };
+function readout(){ if(!robots[0]) return; robots[0].legs.forEach((L,i)=>{ const c=rows[i].children; [L.a.y,L.a.p,L.a.k].forEach((v,j)=>{ c[j+1].firstChild.nodeValue=j?Math.round(v/D2R)+'°':fmt(v); }); }); }
+
+const btns={can:document.getElementById('m-can'),stand:document.getElementById('m-stand'),walk:document.getElementById('m-walk')};
+let auto=null;
+function setMode(m){ mode=m; Object.entries(btns).forEach(([k,b])=>b.setAttribute('aria-pressed',String(k===m))); }
+Object.entries(btns).forEach(([k,b])=>b.addEventListener('click',()=>{ clearTimeout(auto); setMode(k); }));
+document.getElementById('xray').addEventListener('change',e=>{ xray=e.target.checked;
+  shellMats.forEach(m=>{ m.transparent=xray; m.opacity=xray?0.16:1; m.depthWrite=!xray; m.needsUpdate=true; }); });
+document.getElementById('compare').addEventListener('change',e=>{ compare=e.target.checked; layout(); });
+document.getElementById('explode').addEventListener('change',e=>explodeT=e.target.checked?1:0);
+document.getElementById('turntable').addEventListener('change',e=>controls.autoRotate=e.target.checked);
+auto = reduce ? null : setTimeout(()=>setMode('stand'),2500);
+
+function applyTheme(){
+  const cs=getComputedStyle(document.documentElement), v=n=>new THREE.Color(cs.getPropertyValue(n).trim()||'#888');
+  scene.background=v('--scene'); floorMat.color=v('--floor'); scene.fog=new THREE.Fog(scene.background,1000,2100);
+  makeGrid(v('--grid'),v('--gridc'));
+}
+applyTheme();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function resize(){ const W=stage.clientWidth,Hh=stage.clientHeight; renderer.setSize(W,Hh,false); camera.aspect=W/Hh; camera.fov=W/Hh<1.1?Math.min(70,34*1.25/(W/Hh)):34; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+let last=performance.now(), acc=0;
+function frame(now){ const dt=Math.min(0.05,(now-last)/1000); last=now; update(dt); updateLeads(); controls.update(); placeTags(); acc+=dt; if(acc>0.1){acc=0; readout();} renderer.render(scene,camera); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+})();
+</script>

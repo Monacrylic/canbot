@@ -1,0 +1,77 @@
+{
+ "mass_g": {
+  "partition": 7.55,
+  "hub": 32.88,
+  "lid": 15.92,
+  "coxa": 6.53,
+  "thigh": 18.84,
+  "shin": 30.54,
+  "pin_hip": 0.06,
+  "pin_knee": 0.06,
+  "pad": 0.61,
+  "servo": 20.0,
+  "horn": 0.3,
+  "battery": 30.0,
+  "mcu": 2.6,
+  "pcb": 9.0,
+  "tof": 0.0,
+  "switch": 0.5,
+  "capacitor": 0.6,
+  "buck": 3.0,
+  "wires": 10.0
+ },
+ "total_g": 464.7,
+ "servo": {
+  "tau_Nm": 0.226,
+  "wmax_rad_s": 10.5,
+  "kp": 3.9,
+  "damping": 0.021523809523809525,
+  "armature": 8e-05
+ },
+ "geom_mm": {
+  "ZH": 110.50679758308155,
+  "HIPZ": 93.35649546827794,
+  "KNZ": 40.0,
+  "AX": 31.124622356495465,
+  "YAWX": 27.948640483383684,
+  "RO": 42.05,
+  "H": 187.12069486404835,
+  "SHIN_L": 40.0,
+  "ELEC_ADD": 8.0
+ },
+ "limits_deg": {
+  "yaw": [
+   -35,
+   35
+  ],
+  "lift": [
+   -5,
+   125
+  ],
+  "knee": [
+   -5,
+   125
+  ]
+ },
+ "command_deg": {
+  "yaw": [
+   -25,
+   25
+  ],
+  "lift": [
+   0,
+   120
+  ],
+  "knee": [
+   0,
+   120
+  ]
+ },
+ "cable_mm": {
+  "cable": 62.2,
+  "knee": 21.7,
+  "taut_cable": 51.5,
+  "taut_knee": 19.8,
+  "note": "cable/knee = lengths the leads are cut to per wire_check.py (worst taut x 1.10, its taut length adds the Y offset straight, so it is a bit longer than the 3D path); taut_* = worst 3D path the sim measured over yaw +-25, lift/knee 0-120"
+ }
+}

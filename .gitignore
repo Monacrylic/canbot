@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pio/
+*.pkl
+cad/out/
+leg_cal.json
+firmware/canbot_s3_pad/src/ota_secret.h

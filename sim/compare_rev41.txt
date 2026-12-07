@@ -1,0 +1,11 @@
+{
+ "mass_g": 510.9,
+ "unfold_peak_%stall": 97,
+ "stand_hold_%stall": 20,
+ "stand_hub_height_mm": 88,
+ "walk": "28 mm/s",
+ "roll": "236 deg/s",
+ "getup_ends_standing_24": "4/24",
+ "getup_clean_24 (official: also self-contact < 5 N)": "0/24",
+ "max_self_contact_N_demo": 42.6
+}

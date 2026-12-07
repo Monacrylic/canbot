@@ -1,0 +1,45 @@
+pieces thigh: 1  smallest dropped [] mm3
+pieces coxa: 1  smallest dropped [] mm3
+pieces shin: 1  smallest dropped [] mm3
+pieces hub: 1  smallest dropped [] mm3
+pieces lid: 1  smallest dropped [] mm3
+coxa      vol    6.19 cm3  genus 3  tris 5764
+thigh     vol   22.15 cm3  genus 4  tris 2440
+shin      vol   43.58 cm3  genus 2  tris 7450
+pivot_pin vol    0.05 cm3  genus 0  tris 614
+foot_pad  vol    0.53 cm3  genus 0  tris 412
+hub       vol   38.68 cm3  genus 6  tris 6102
+lid       vol   16.76 cm3  genus 0  tris 5828
+lidsnap lid    vol   16.96 cm3  genus 0  pieces 1
+lidsnap hub    vol   38.47 cm3  genus 6  pieces 1
+ziptie partition: 48 holes, vol 6.49 cm3 (was 7.55), genus 52, pieces 1
+tough lid    vol   17.00 cm3  genus 0  pieces 1
+tough hub    vol   46.05 cm3  genus 6  pieces 1
+fold t=0.0 (lift 0)          OK
+fold t=0.1 (lift 10)         OK
+fold t=0.2 (lift 20)         OK
+fold t=0.3 (lift 30)         OK
+fold t=0.4 (lift 40)         OK
+fold t=0.5 (lift 50)         OK
+fold t=0.6 (lift 60)         OK
+fold t=0.7 (lift 70)         OK
+fold t=0.8 (lift 80)         OK
+fold t=0.9 (lift 90)         OK
+fold t=1.0 (lift 100)        OK
+stand yaw 25                 OK
+stand yaw -25                OK
+stand yaw splay25            OK
+stand yaw splay2             OK
+swing leg high               OK
+crouch                       OK
+tall                         OK
+walk mix A                   OK
+walk mix B                   OK
+lift 120 knee 112            OK
+lift 120 knee 120            OK
+fold staggered               L2 shin-hub 280.3
+rev3.6 stand 85/85           OK
+rev3.6 window top            OK
+rev3.6 lift max, knee 62     OK
+rev3.6 knee max, lift 60     OK
+rev3.6 stand yaw splay       OK

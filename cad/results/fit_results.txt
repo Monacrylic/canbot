@@ -1,0 +1,119 @@
+model envelope contains the real servo (STEP)        OK
+horn model contains the REAL stock horn, 1 arm (STEP) OK
+horn model vs REAL arm volume 221.8 / 169.4 mm3 (info) OK
+hip: REAL servo (STEP) vs its pocket (ribs apart)    OK
+hip: model servo (case+ears+step+spline+lead) vs its pocket (ribs apart) OK
+hip: servo goes in along -Y through the open face (path, ribs apart) OK
+hip: pocket ribs touch only the case (not ears, lead, step) OK
+hip: 4 pocket ribs attached to the walls (part is one piece) OK
+hip: every pocket rib grips the REAL case            OK
+hip: far-ear screw: 7.8 mm screwdriver (4 mm tip below the case top) from +Y OK
+hip: far-ear screw lands on solid ledge (5 mm of thread) OK
+hip: near-ear screw: 7.8 mm screwdriver (4 mm tip below the case top) from +Y OK
+hip: near-ear screw lands on solid boss (5 mm of thread) OK
+hip: lead plug 8 x 4.6 x 13 slides out through the inner wall (path) OK
+knee: REAL servo (STEP) vs its pocket (ribs apart)   OK
+knee: model servo (case+ears+step+spline+lead) vs its pocket (ribs apart) OK
+knee: servo drops in from above, far end first (path, ribs apart) OK
+knee: pocket ribs touch only the case (not ears, lead, step) OK
+knee: 4 pocket ribs attached to the walls (part is one piece) OK
+knee: every pocket rib grips the REAL case           OK
+knee: far-ear screw: 7.8 mm screwdriver (4 mm tip below the case top) from +Y (through the shin skin) OK
+knee: far-ear screw lands on solid ledge (5 mm of thread) OK
+knee: near-ear screw: 7.8 mm screwdriver (4 mm tip below the case top) from +Y (through the horn window, before the thigh) OK
+knee: near-ear screw lands on solid post (5 mm of thread) OK
+knee: lead plug 8 x 4.6 x 13 slides out through the inner wall (path) OK
+knee post vs shin (dovetail, 0.15 per side)          OK
+knee post vs REAL knee servo + lead                  OK
+knee post slides down its dovetail from above, servo in (path) OK
+knee post: the dovetail holds it (0.3 towards +Y hits the shin) OK
+hip: near-ear boss is solid under the ear (0.3 lower ear hits it) OK
+yaw: REAL servos (STEP) vs hub (walls, saddles; ribs apart) OK
+yaw: model servos vs hub (ribs apart)                OK
+yaw: servo drops in from above between the walls (path) OK
+yaw: walls leave the leg-lead column (r 10, floor to deck) clear OK
+yaw: walls stay inside the can outline               OK
+yaw: three servos clear each other                   OK
+yaw: ear screw 1: 4 mm screwdriver path from above (deck off) OK
+yaw: ear screw 2: 4 mm screwdriver path from above (deck off) OK
+yaw: servo tops clear the ring board                 OK
+hip horn (REAL arm) vs coxa                          OK
+knee horn (REAL arm) vs thigh                        OK
+hip horn goes in from outside (path)                 OK
+knee horn goes in from outside through the shin's horn window, knee straight (path) OK
+hip horn: arm seats on a step in the ear (0.3 further in hits it) OK
+knee horn: arm seats on a step in the ear (0.3 further in hits it) OK
+yaw horn (REAL arm) vs coxa                          OK
+yaw horn goes into the coxa from below (path)        OK
+hip horn: model envelope (+0.03) vs line-to-line arm slot 1.4 mm3 (info) OK
+knee horn: model envelope (+0.03) vs line-to-line arm slot 1.4 mm3 (info) OK
+yaw horn: model envelope (+0.03) vs line-to-line arm slot 1.6 mm3 (info) OK
+yaw: coxa hangs on the horn (lip over the arm plate: 0.3 lower hits it) OK
+yaw horn screw: 2.5 mm screwdriver from below, through the coxa (before the thigh) OK
+yaw horns vs hub floor                               OK
+hip horn vs yaw horn                                 OK
+coxa vs hub (0.1 mm running gap)                     OK
+thigh+servo slides up between the coxa ears (path)   OK
+shin (one piece) + servo slides up between the thigh ears, spline up the groove (path) OK
+hip pin vs moving part (2.8 running section in the 3.3 hole) OK
+hip pin tip vs servo case                            OK
+hip pin head seats in its counterbore                OK
+knee pin vs moving part (2.8 running section in the 3.3 hole) OK
+knee pin tip vs servo case                           OK
+knee pin head seats in its counterbore               OK
+servo sweep channel 1 (0.10 squeeze): only the ribs touch the REAL servo (1.56 mm3) OK
+servo sweep channel 2 (0.20 squeeze): only the ribs touch the REAL servo (4.28 mm3) OK
+servo sweep channel 3 (0.30 squeeze): only the ribs touch the REAL servo (8.07 mm3) OK
+servo sweep channel 4 (0.40 squeeze): only the ribs touch the REAL servo (12.80 mm3) OK
+knee pin: 7 mm finger/pliers path from -Y (through the shin's skin) OK
+knee horn: path from +Y (through the shin's skin; holder checked above) OK
+knee horn screw: 5 mm screwdriver from +Y (through the shin's skin) OK
+hip pin: 7 mm finger/pliers path from -Y (before the shin) OK
+hip horn: path from +Y (before the shin; holder checked above) OK
+hip horn screw: 5 mm screwdriver from +Y (before the shin) OK
+shin (one piece) stays inside the can outline        OK
+hip horn vs lifting thigh + servo, 0-120 deg         OK
+knee horn vs folding shin + post + servo, 0-120 deg  OK
+knee post + ear screw heads vs thigh, knee 0-120 deg OK
+hip ear screw heads vs coxa, lift 0-120 deg          OK
+yaw horn vs hip ear screw heads, lift 0-120 deg      OK
+hip: REAL servo vs coxa, lift 0-120 deg              OK
+knee: REAL servo vs thigh, knee 0-120 deg            OK
+hip: REAL lead stub vs coxa, lift 0-120 deg          OK
+knee: REAL lead stub vs thigh, knee 0-120 deg        OK
+hip pin vs lifting thigh, 0-120 deg                  OK
+yaw horn vs lifting thigh + REAL hip servo, 0-120 deg OK
+knee horn (REAL) vs folding shin + REAL servo, 0-120 deg OK
+yawing coxa (+-30 deg) vs hub + REAL yaw servo       OK
+yawing horn (+-30 deg) vs hub and the other legs' coxas + horns OK
+ring board vs hub                                    OK
+ring board vs yaw servos                             OK
+XIAO vs hub                                          OK
+buck vs hub                                          OK
+buck vs battery / XIAO / capacitor                   OK
+yaw leads (up from the case bottoms) clear the ring board OK
+XIAO vs ring board                                   OK
+battery vs hub                                       OK
+battery vs lid                                       OK
+battery vs XIAO                                      OK
+capacitor vs battery                                 OK
+switch vs hub                                        OK
+switch vs yaw servos                                 OK
+lid vs hub                                           OK
+partition vs hub (sits on the deck ledge)            OK
+partition drops in from above (path)                 OK
+partition vs yaw servos (REAL) + leads               OK
+partition vs ring board                              OK
+partition vs lid                                     OK
+ring board vs hub                                    OK
+ring board vs lid                                    OK
+buck (25.4 sq) vs XIAO / cap / board                 OK
+board parts vs battery shelf zone                    OK
+battery (57 x 31 x 14) + 1.6 shelf vs lid/hub        OK
+keyhole open over the centre (r 6) and the slot      OK
+USB port below the lid spigot                        OK
+FAILURES: 0
+yaw rib at x -15.5: real case 12.07 wide, rib tips 11.50 apart -> squeeze 0.29 per side
+yaw rib at x +2.0: real case 12.07 wide, rib tips 11.50 apart -> squeeze 0.29 per side
+leg pocket ribs: real case 12.10 wide, pocket 12.60, rib tips 11.50 apart -> squeeze 0.30 per side
+intended crush-rib interference (mm3): {'hip': 0.29, 'knee': 0.29, 'yaw ribs (12)': 25.84, 'hip pocket ribs (4)': 9.71, 'knee pocket ribs (4)': 25.98}

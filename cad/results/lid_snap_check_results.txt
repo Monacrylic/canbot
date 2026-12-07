@@ -1,0 +1,22 @@
+new hub: finger flex needed vs lift-off height (mm: mm): [(0, 0.1), (0.1, 0.2), (0.2, 0.3), (0.5, 0.359), (1, 0.359), (1.5, 0.359), (2, 0.359), (3, 0.359), (5, 0.359), (7, 0.359), (9, 0.359), (11, 0.359), (13, 0.0), (14, 0.0), (15, 0.0)]
+seated: fingers stay flexed (preload pulls the lid down)           OK  0.1 mm
+push-on: max finger flex <= 0.45 mm                                OK  0.359 mm
+push-on: fingers spring back out (flex 0 once the bump is above the hub) OK  
+old rev 5.0 hub (no groove): flex vs height: [(0, 0.385), (1, 0.359), (3, 0.359), (5, 0.359), (9, 0.359), (15, 0.0)]
+(info) old plain rev 5.0 hub: 0.385 mm flex when seated (sprung press fit). The 4 Dec snap hub has its groove 5 mm higher: reprint the hub with this lid.
+lid (minus fingers) vs new hub                                     OK  -0.000 mm3
+fingers vs battery                                                 OK  0.000
+fingers vs mcu                                                     OK  0.000
+fingers vs buck                                                    OK  0.000
+fingers vs capacitor                                               OK  0.000
+fingers vs switch                                                  OK  0.000
+fingers vs pcb                                                     OK  0.000
+fingers vs partition                                               OK  
+USB plug opening stays clear of the lid + fingers                  OK  
+switch slot stays clear of the fingers                             OK  
+flexed fingers (1 mm inward) vs electronics                        OK  
+finger (tapered 1.5->1.0, 14.0 long, 8.0 wide): push-on flex 0.359 mm -> root strain 0.34 % (rev 5.0 4 Dec finger: 0.93 %), 2.7 N per finger; seated preload 0.7 N per finger
+push-on root strain <= 0.4 % (layer-line safe for PLA/PETG)        OK  0.34 %
+finger root fillet sits in the bore lead-in chamfer (no contact at the root) OK  0.000 mm3 (bump preload elsewhere: 0.80 mm3)
+hub groove wall left: 1.05 mm
+FAILURES: 0

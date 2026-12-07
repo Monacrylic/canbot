@@ -1,0 +1,12 @@
+free loop leg cable (hip -> hub): taut max 56.6 mm, with slack 62.2
+free loop knee:                   taut max 19.8 mm, with slack 21.7
+hip lead  to the splice needs   43.0 mm of 145 usable  -> spare 102.0
+knee lead to the splice needs  108.0 mm of 145 usable  -> spare  37.0
+leg cable splice -> board       122.0 mm of new 3-wire bus cable (one per leg)
+yaw lead  to the board  needs   63.3 mm of 145 usable  -> spare  81.7
+loop-1 collisions: [(60, -25, 'thigh', 3.1, 'wraps knuckle'), (60, 0, 'thigh', 1.3, 'wraps knuckle'), (60, 25, 'thigh', 3.6, 'wraps knuckle'), (70, -25, 'thigh', 17.0, 'wraps knuckle'), (70, 0, 'thigh', 10.8, 'wraps knuckle'), (70, 25, 'thigh', 19.4, 'wraps knuckle'), (80, -25, 'thigh', 29.0, 'wraps knuckle'), (80, 0, 'thigh', 27.9, 'wraps knuckle'), (80, 25, 'thigh', 32.8, 'wraps knuckle'), (90, -25, 'thigh', 29.6, 'wraps knuckle'), (90, 0, 'thigh', 30.2, 'wraps knuckle'), (90, 25, 'thigh', 28.7, 'wraps knuckle'), (100, -25, 'thigh', 28.7, 'wraps knuckle'), (100, 0, 'thigh', 29.6, 'wraps knuckle'), (100, 25, 'thigh', 27.0, 'wraps knuckle'), (110, -25, 'thigh', 24.6, 'wraps knuckle'), (110, 0, 'thigh', 27.1, 'wraps knuckle'), (110, 25, 'thigh', 24.2, 'wraps knuckle'), (120, -25, 'thigh', 12.8, 'wraps knuckle'), (120, 0, 'thigh', 15.3, 'wraps knuckle'), (120, 25, 'thigh', 14.6, 'wraps knuckle')]
+loop-2 collisions: [(0, 'shin', 0.8, 'wraps knuckle'), (120, 'shin', 0.6, 'wraps knuckle')]
+far-wall groove (hip servo going in): one 2.7 x 0.9 ribbon in 3.2 x 1.4 play 0.25 / 0.5  OK
+plug passage through the inner wall (hip 5.6 x 10.5), 1 lead fill   4.2%  OK
+hub floor hole d20, 3 leg cables                     fill   2.2%  OK
+ring-board hole d12, 3 leg cables + 3 yaw leads      fill  12.9%  OK

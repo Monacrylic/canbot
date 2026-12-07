@@ -1,0 +1,7 @@
+{
+ "cable": 62.2,
+ "knee": 21.7,
+ "taut_cable": 51.5,
+ "taut_knee": 19.8,
+ "note": "cable/knee = lengths the leads are cut to per wire_check.py (worst taut x 1.10, its taut length adds the Y offset straight, so it is a bit longer than the 3D path); taut_* = worst 3D path the sim measured over yaw +-25, lift/knee 0-120"
+}
