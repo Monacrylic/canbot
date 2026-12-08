@@ -185,8 +185,4 @@ The servo maker's CAD isn't included; see [cad/servo_step/README.md](cad/servo_s
 
 ---
 
-<div align="center">
 
-Designed and built by **Sid** ([Monacrylic](https://github.com/Monacrylic))
-
-</div>
